@@ -4,7 +4,7 @@ pipeline {
         label 'agent-shared-5'
     }
     tools{
-        jdk 'jdk-27'
+        jdk 'jdk27'
     }
     environment {
         APP_NAME = 'sre-lab'
