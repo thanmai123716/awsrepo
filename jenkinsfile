@@ -10,8 +10,9 @@ pipeline {
         APP_NAME = 'sre-lab'
         greetings = 'Building.. ${env.JOB_NAME}'
         AWS_DEFAULT_REGION = 'us-west-2'
-        AWS_ACCESS_KEY_ID = credentials('user-12-key')
-        AWS_SECRET_ACCESS_KEY = credentials('user12-accesskey')
+        TF_VAR_region = 'us-west-2'
+        TF_VAR_access_key = credentials('user-12-key')
+        TF_VAR_secret_key = credentials('user12-accesskey')
     }
     parameters{
         string (name:'TARGET',defaultValue:'dev',description:'Environment Value')
