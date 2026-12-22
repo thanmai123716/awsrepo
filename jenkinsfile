@@ -54,13 +54,7 @@ pipeline {
                 }
             }
         }
-        tage('terraform init'){
-            steps{
-                dir('terraform'){
-                    sh 'terraform init -input=false'
-                }
-            }
-        }
+        
         stage('plan'){
             steps{
                 sh '''
