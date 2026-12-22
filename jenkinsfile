@@ -9,6 +9,9 @@ pipeline {
     environment {
         APP_NAME = 'sre-lab'
         greetings = 'Building.. ${env.JOB_NAME}'
+        AWS_DEFAULT_REGION = 'us-west-2'
+        AWS_ACCESS_KEY_ID = credentials('user-12-key')
+        AWS_SECRET_ACCESS_KEY = credentials('user12-accesskey')
     }
     parameters{
         string (name:'TARGET',defaultValue:'dev',description:'Environment Value')
@@ -58,7 +61,7 @@ pipeline {
         stage('plan'){
             steps{
                 sh '''
-                cd awsrepo
+                aws sts get-caller-identity
                 terraform init
                 terraform plan
                 '''
